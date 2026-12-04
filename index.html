@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="Compare products, retailer prices and shopping trust signals with Nammaselecto.com.">
+  <title>Nammaselecto.com — Shop smarter, not harder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="topbar">
+      <a class="logo" href="#" aria-label="Nammaselecto.com home"><span class="logo-mark">N</span> Nammaselecto.com</a>
+      <label class="search-wrap" for="q"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Search products, brands or categories…" aria-label="Search products"></label>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch to dark theme"><span aria-hidden="true">☾</span></button>
+      <a class="header-compare" href="#catalogue">Explore deals <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> Your smarter way to shop</span>
+        <h1>Better choices.<br><span>Less guesswork.</span></h1>
+        <p>Compare trusted stores, understand the fine print, and find the right product for you.</p>
+        <a class="hero-link" href="#catalogue">Explore the catalogue <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+        <div class="hero-card hero-card-main"><span class="hero-bag">🛍️</span><span class="hero-card-label">Smart choice</span><strong>Every detail,<br>in one place.</strong><span class="hero-stars">✦ ✦ ✦</span></div>
+        <div class="hero-float float-price"><span>Best price found</span><strong>Across top stores</strong><i>↘</i></div>
+        <div class="hero-float float-trust"><span class="trust-icon">✓</span><span><b>Shop with clarity</b><small>Prices · policies · trust</small></span></div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Nammaselecto.com features">
+      <div><span class="strip-icon">⌕</span><span><b>Compare prices</b><small>Across popular retailers</small></span></div>
+      <div><span class="strip-icon">◈</span><span><b>Know the store</b><small>Trust signals at a glance</small></span></div>
+      <div><span class="strip-icon">↔</span><span><b>Choose confidently</b><small>Compare specs side by side</small></span></div>
+    </section>
+
+    <section class="catalogue" id="catalogue">
+      <div class="section-heading">
+        <div><span class="eyebrow">The Nammaselecto.com edit</span><h2>Find your next favourite</h2><p id="catalogueSummary">Browse products across everyday categories.</p></div>
+        <span class="catalogue-note">Curated for smarter shopping <span>✦</span></span>
+      </div>
+      <nav class="chips" id="chips" aria-label="Product categories"></nav>
+      <div class="filters">
+        <div class="filter-label">Refine your search</div>
+        <label>Min budget <span class="currency">₹</span><input id="mn" type="number" min="0" placeholder="0" aria-label="Minimum budget"></label>
+        <label>Max budget <span class="currency">₹</span><input id="mx" type="number" min="0" placeholder="No limit" aria-label="Maximum budget"></label>
+        <label>Sort by<select id="so" aria-label="Sort products"><option value="rel">Highest estimated trust</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></label>
+        <button class="btn reset-btn" id="rs" type="button">Reset filters</button>
+        <span id="cnt" class="result-count" aria-live="polite"></span>
+      </div>
+      <div class="grid" id="grid" aria-live="polite"></div>
+      <p class="note"><b>Good to know:</b> Product photos are representative product-type photography and may not show the exact model. All non-book photos are included with the project; book covers come from Open Library and need an internet connection. Listed prices, trust scores, stock, delivery, policy and price-history indicators are illustrative estimates for this demo, not live retailer feeds. Buy links open each retailer’s live search results; confirm product, price and terms before purchase.</p>
+    </section>
+  </main>
+
+  <footer><a class="logo footer-logo" href="#"><span class="logo-mark">N</span> Nammaselecto.com</a><span>Shop informed. Choose what works for you.</span></footer>
+
+  <div id="tray" role="region" aria-label="Product comparison tray"><div class="tray-inner"><span id="tl"></span><span><button class="btn" id="tc" type="button">Clear</button> <button class="btn pri" id="tg" type="button">Compare products</button></span></div></div>
+  <div id="modal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="compareTitle"><div class="mbox"><div class="modal-heading"><div><span class="eyebrow">Side-by-side view</span><b id="compareTitle">Compare products</b></div><button class="btn icon-btn" id="mc" type="button" aria-label="Close comparison">✕</button></div><div class="scroll" id="mb"></div></div></div>
+  <div id="productModal" class="overlay" role="dialog" aria-modal="true" aria-label="Product details"><div class="product-modal-box" id="productDetail"></div></div>
+
+  <aside class="assistant" id="assistant">
+    <button class="assistant-launch" id="chatToggle" type="button" aria-expanded="false" aria-controls="chatPanel"><span class="assistant-spark">✦</span><span>Shopping guide</span><span class="assistant-chevron">⌃</span></button>
+    <section class="chat-panel" id="chatPanel" aria-label="Nammaselecto.com shopping guide" hidden>
+      <div class="chat-heading"><span class="chat-avatar">✦</span><span><b>Nammaselecto.com guide</b><small>Catalog-based recommendations</small></span><button class="chat-close" id="chatClose" type="button" aria-label="Close shopping guide">✕</button></div>
+      <div class="chat-messages" id="chatMessages" aria-live="polite"><div class="chat-bubble bot">Hi! Tell me what you’re shopping for and your budget. I’ll suggest a few options from this catalogue.</div></div>
+      <form class="chat-form" id="chatForm"><input id="chatInput" type="text" maxlength="240" placeholder="e.g. laptop under ₹60,000" aria-label="Ask the shopping guide"><button type="submit" aria-label="Send message">↑</button></form>
+      <p class="chat-disclaimer">Demo guide — recommendations use the local catalogue, not a live AI or retailer API.</p>
+    </section>
+  </aside>
+  <script src="app.js"></script>
+</body>
+</html>
